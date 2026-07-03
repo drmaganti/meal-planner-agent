@@ -4,5 +4,6 @@ __pycache__/
 .streamlit/secrets.toml
 .venv/
 venv/
+data/pantry.json
 .pytest_cache/
 .ruff_cache/

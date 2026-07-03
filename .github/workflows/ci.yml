@@ -31,5 +31,13 @@ jobs:
           python data/generate_catalog.py
           git diff --exit-code data/catalog.csv
 
+      - name: Regenerate recipes and diff against committed version
+        run: |
+          python data/generate_recipes.py
+          git diff --exit-code data/recipes.csv
+
+      - name: Verify all recipe ingredients match the catalog
+        run: python -m agent.recipes
+
       - name: Run tests
         run: pytest tests/ -v
