@@ -53,6 +53,34 @@ To swap in the real dataset: download it from Kaggle, and rewrite
 `aisles.csv` / `departments.csv` into the same output schema, with a
 pricing source of your choice layered on top.
 
+## Zero-ops-budget design
+
+This is meant to sit on a public portfolio link indefinitely without
+generating a bill. Two separate costs are handled:
+
+**Hosting — free.** [Streamlit Community Cloud](https://streamlit.io/cloud)
+hosts public apps for free (sleeps after inactivity, wakes on the next
+visit). GitHub Actions is free for public repos. No paid infrastructure
+anywhere in this stack.
+
+**LLM calls — the actual cost driver, handled by a mode toggle.**
+Every message to Claude costs a few cents. A public link getting clicked
+by strangers is an open-ended bill if it's calling the API by default. So
+the app defaults to **demo mode** (`agent/demo_agent.py`): the same
+ask-then-propose conversational contract, implemented in plain Python —
+no API calls, genuinely $0, safe to leave running forever.
+
+A **live mode** toggle in the sidebar switches to the real Claude
+tool-use agent (`agent/core.py`) — only enabled when an
+`ANTHROPIC_API_KEY` is present in the deployment's secrets, and only
+when explicitly selected. Use this for interview walkthroughs where you
+control the spend directly; leave it off for the public-facing link.
+
+If you deploy on Streamlit Community Cloud, simply **don't** set
+`ANTHROPIC_API_KEY` in the app's secrets for the public deployment —
+live mode will show as disabled automatically, and the app is
+mechanically incapable of making a paid call.
+
 ## Running locally
 
 ```bash
@@ -80,7 +108,8 @@ with how most teams treat LLM-in-the-loop behavior.
 ```
 agent/
   catalog.py     # loads data/catalog.csv into Product objects
-  core.py        # conversation loop, Claude tool-use calls, validator
+  core.py        # live agent: Claude tool-use calls, validator, run_agent() dispatcher
+  demo_agent.py  # zero-cost agent: rule-based, no API calls, default mode
 data/
   generate_catalog.py
   catalog.csv

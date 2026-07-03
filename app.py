@@ -6,11 +6,12 @@ asking clarifying questions when needed and explaining its trade-offs
 in plain language.
 """
 
+import os
 import re
 
 import streamlit as st
 
-from agent.core import run_turn
+from agent.core import run_agent
 
 st.set_page_config(page_title="Budget Shopping Agent", page_icon="🛒", layout="centered")
 
@@ -26,6 +27,10 @@ if "budget" not in st.session_state:
     st.session_state.budget = None
 if "last_cart" not in st.session_state:
     st.session_state.last_cart = None
+if "mode" not in st.session_state:
+    # Defaults to zero-cost demo mode. Only switches to live if the person
+    # running this instance explicitly opts in AND a key is present.
+    st.session_state.mode = "demo"
 
 
 def extract_budget(text: str):
@@ -85,8 +90,16 @@ if user_input:
     ]
 
     with st.chat_message("assistant"):
-        with st.spinner("Thinking through the options..."):
-            result = run_turn(history_for_agent, budget=st.session_state.budget)
+        spinner_text = (
+            "Thinking through the options..." if st.session_state.mode == "live"
+            else "Building your cart..."
+        )
+        with st.spinner(spinner_text):
+            result = run_agent(
+                history_for_agent,
+                budget=st.session_state.budget,
+                mode=st.session_state.mode,
+            )
 
         if result["type"] == "question":
             st.markdown(result["text"])
@@ -116,6 +129,31 @@ with st.sidebar:
         "compliance before anything is shown — the model never has the "
         "final word on the math."
     )
+
+    st.divider()
+    st.subheader("Mode")
+
+    key_present = bool(os.environ.get("ANTHROPIC_API_KEY"))
+    mode_choice = st.radio(
+        "Agent mode",
+        options=["demo", "live"],
+        index=0 if st.session_state.mode == "demo" else 1,
+        format_func=lambda m: "Demo (zero cost, rule-based)" if m == "demo" else "Live (Claude API, small cost per message)",
+        help=(
+            "Demo mode runs entirely on local logic — no API calls, no cost, "
+            "safe to leave public. Live mode calls the real Claude agent and "
+            "costs a few cents per message on the connected API key."
+        ),
+        disabled=not key_present,
+    )
+    if not key_present:
+        st.caption("No ANTHROPIC_API_KEY detected in this environment — live mode is disabled here.")
+    st.session_state.mode = mode_choice
+
+    if mode_choice == "live":
+        st.warning("Live mode is calling the Claude API and will incur a small cost per message.")
+
+    st.divider()
     if st.session_state.budget:
         st.metric("Current budget", f"${st.session_state.budget:.2f}")
     if st.button("Reset conversation"):

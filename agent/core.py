@@ -203,3 +203,20 @@ def run_turn(conversation_history: list[dict], budget: float | None = None):
         }
 
     return {"type": "text", "text": " ".join(text_blocks)}
+
+
+def run_agent(conversation_history: list[dict], budget: float | None = None, mode: str = "demo"):
+    """
+    Single entry point the app should call.
+
+    mode="demo": zero-cost, rule-based agent (agent/demo_agent.py). No API
+                 calls, safe to leave running publicly indefinitely.
+    mode="live": real Claude tool-use agent (run_turn above). Costs a few
+                 cents per message — use for interview walkthroughs, with
+                 your own key.
+    """
+    if mode == "live":
+        return run_turn(conversation_history, budget=budget)
+
+    from agent.demo_agent import run_demo_turn
+    return run_demo_turn(conversation_history, budget=budget)
