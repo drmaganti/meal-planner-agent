@@ -1,0 +1,78 @@
+product_id,product_name,aisle_id,aisle,department_id,department,price,unit,shelf_life
+1,Bananas (bunch),1,fresh fruits,1,produce,1.37,bunch,fresh
+2,Organic Bananas (bunch),1,fresh fruits,1,produce,1.51,bunch,fresh
+3,Gala Apples,1,fresh fruits,1,produce,1.0,lb,fresh
+4,Avocado,1,fresh fruits,1,produce,1.17,each,fresh
+5,Strawberries,1,fresh fruits,1,produce,4.96,16oz,fresh
+6,Blueberries,1,fresh fruits,1,produce,5.34,6oz,fresh
+7,Navel Oranges,1,fresh fruits,1,produce,1.15,lb,fresh
+8,Limes,1,fresh fruits,1,produce,0.35,each,fresh
+9,Lemons,1,fresh fruits,1,produce,0.72,each,fresh
+10,Organic Baby Spinach,2,fresh vegetables,1,produce,3.03,5oz,fresh
+11,Broccoli Crown,2,fresh vegetables,1,produce,1.94,each,fresh
+12,Roma Tomatoes,2,fresh vegetables,1,produce,1.59,lb,fresh
+13,Yellow Onion,2,fresh vegetables,1,produce,1.0,lb,fresh
+14,Garlic,2,fresh vegetables,1,produce,0.75,3ct,fresh
+15,Carrots,2,fresh vegetables,1,produce,1.58,1lb bag,fresh
+16,Bell Pepper,2,fresh vegetables,1,produce,1.26,each,fresh
+17,Russet Potato,2,fresh vegetables,1,produce,4.66,5lb bag,fresh
+18,Zucchini,2,fresh vegetables,1,produce,1.38,each,fresh
+19,Cucumber,2,fresh vegetables,1,produce,1.11,each,fresh
+20,Fresh Basil,3,herbs,1,produce,2.5,bunch,fresh
+21,Fresh Cilantro,3,herbs,1,produce,1.39,bunch,fresh
+22,Fresh Parsley,3,herbs,1,produce,1.34,bunch,fresh
+23,Whole Milk,4,milk,2,dairy eggs,4.13,gallon,perishable
+24,2% Milk,4,milk,2,dairy eggs,3.95,gallon,perishable
+25,Organic Whole Milk,4,milk,2,dairy eggs,6.93,half gallon,perishable
+26,Large Grade A Eggs,5,eggs,2,dairy eggs,3.86,dozen,perishable
+27,Organic Free Range Eggs,5,eggs,2,dairy eggs,5.63,dozen,perishable
+28,Shredded Mexican Cheese Blend,6,cheese,2,dairy eggs,3.59,8oz,perishable
+29,Sliced Cheddar Cheese,6,cheese,2,dairy eggs,4.84,8oz,perishable
+30,Parmesan Cheese Grated,6,cheese,2,dairy eggs,5.32,5oz,perishable
+31,Mozzarella Cheese Ball,6,cheese,2,dairy eggs,5.2,8oz,perishable
+32,Plain Greek Yogurt,7,yogurt,2,dairy eggs,5.58,32oz,perishable
+33,Vanilla Yogurt Cups,7,yogurt,2,dairy eggs,5.53,6ct,perishable
+34,Salted Butter,8,butter,2,dairy eggs,5.45,1lb,perishable
+35,Boneless Chicken Breast,9,poultry,3,meat seafood,7.13,lb,perishable
+36,Chicken Thighs,9,poultry,3,meat seafood,5.09,lb,perishable
+37,Ground Turkey,9,poultry,3,meat seafood,6.65,lb,perishable
+38,Ground Beef 80/20,10,beef,3,meat seafood,7.04,lb,perishable
+39,Beef Sirloin Steak,10,beef,3,meat seafood,12.44,lb,perishable
+40,Atlantic Salmon Fillet,11,seafood,3,meat seafood,12.88,lb,perishable
+41,Large Shrimp Peeled,11,seafood,3,meat seafood,11.81,lb,perishable
+42,Bacon,12,pork,3,meat seafood,6.08,12oz,perishable
+43,Pork Chops,12,pork,3,meat seafood,5.45,lb,perishable
+44,Spaghetti,13,pasta,4,pantry,1.49,16oz,shelf-stable
+45,Penne Pasta,13,pasta,4,pantry,1.35,16oz,shelf-stable
+46,Marinara Pasta Sauce,13,pasta,4,pantry,3.07,24oz,shelf-stable
+47,Long Grain White Rice,14,rice grains,4,pantry,4.19,2lb,shelf-stable
+48,Quinoa,14,rice grains,4,pantry,6.05,1lb,shelf-stable
+49,Black Beans,15,canned goods,4,pantry,1.31,15oz,shelf-stable
+50,Diced Tomatoes,15,canned goods,4,pantry,1.17,14.5oz,shelf-stable
+51,Chickpeas,15,canned goods,4,pantry,1.18,15oz,shelf-stable
+52,Chicken Broth,15,canned goods,4,pantry,2.2,32oz,shelf-stable
+53,Corn,15,canned goods,4,pantry,1.02,15oz,shelf-stable
+54,Olive Oil,16,oils vinegars,4,pantry,9.8,16.9oz,shelf-stable
+55,Vegetable Oil,16,oils vinegars,4,pantry,4.96,48oz,shelf-stable
+56,All-Purpose Flour,17,baking,4,pantry,4.4,5lb,shelf-stable
+57,Granulated Sugar,17,baking,4,pantry,3.5,4lb,shelf-stable
+58,Sea Salt,18,spices seasonings,4,pantry,3.22,26oz,shelf-stable
+59,Black Pepper Ground,18,spices seasonings,4,pantry,4.24,3oz,shelf-stable
+60,Taco Seasoning,18,spices seasonings,4,pantry,1.48,1oz,shelf-stable
+61,Whole Wheat Bread,19,bread,5,bakery,3.98,loaf,perishable
+62,White Sandwich Bread,19,bread,5,bakery,3.13,loaf,perishable
+63,Sourdough Bread,19,bread,5,bakery,4.83,loaf,perishable
+64,Flour Tortillas,20,tortillas flat bread,5,bakery,3.67,10ct,perishable
+65,Frozen Mixed Vegetables,21,frozen produce,6,frozen,2.83,16oz,frozen
+66,Frozen Broccoli Florets,21,frozen produce,6,frozen,2.77,12oz,frozen
+67,Frozen Cheese Pizza,22,frozen meals,6,frozen,5.45,each,frozen
+68,Vanilla Ice Cream,23,ice cream,6,frozen,4.54,48oz,frozen
+69,Sparkling Water 12pk,24,water seltzer sparkling water,7,beverages,5.62,12pk,shelf-stable
+70,Spring Water 24pk,24,water seltzer sparkling water,7,beverages,4.53,24pk,shelf-stable
+71,Ground Coffee Medium Roast,25,coffee,7,beverages,8.62,12oz,shelf-stable
+72,Orange Juice,26,juice nectars,7,beverages,5.9,52oz,shelf-stable
+73,Tortilla Chips,27,chips pretzels,8,snacks,4.37,13oz,shelf-stable
+74,Pretzels,27,chips pretzels,8,snacks,3.3,16oz,shelf-stable
+75,Mixed Nuts,28,nuts seeds dried fruit,8,snacks,8.96,10oz,shelf-stable
+76,Almonds,28,nuts seeds dried fruit,8,snacks,7.48,10oz,shelf-stable
+77,Whole Wheat Crackers,29,crackers,8,snacks,4.4,13.7oz,shelf-stable
