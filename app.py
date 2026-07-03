@@ -22,11 +22,39 @@ from agent.shopping_list import build_shopping_list
 
 st.set_page_config(page_title="Meal Planner", page_icon="🍽️", layout="centered")
 
+st.markdown("""
+<style>
+.stage-pills { display: flex; gap: 8px; margin: 4px 0 20px; flex-wrap: wrap; }
+.stage-pill {
+    padding: 6px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 600;
+    border: 1px solid #E6E6E6; color: #808495; background: white;
+}
+.stage-pill.done { background: #FFECEC; color: #FF4B4B; border-color: #FFD3D3; }
+.stage-pill.active { background: #FF4B4B; color: white; border-color: #FF4B4B; }
+</style>
+""", unsafe_allow_html=True)
+
 st.title("🍽️ Meal Planner & Shopping List")
 st.caption(
     "Tell me about your week — dietary restrictions, cuisines, how many people, "
     "how many days — and I'll build a plan and a shopping list from what's missing."
 )
+
+STAGES = ["planning", "plan_review", "shopping_list", "confirmed"]
+STAGE_LABELS = {
+    "planning": "1. Chat", "plan_review": "2. Plan review",
+    "shopping_list": "3. Shopping list", "confirmed": "4. Confirm order",
+}
+
+
+def render_progress(current: str):
+    current_idx = STAGES.index(current)
+    pills = []
+    for i, stage in enumerate(STAGES):
+        cls = "active" if i == current_idx else ("done" if i < current_idx else "")
+        pills.append(f'<span class="stage-pill {cls}">{STAGE_LABELS[stage]}</span>')
+    st.markdown(f'<div class="stage-pills">{"".join(pills)}</div>', unsafe_allow_html=True)
+
 
 # ---------- session state ----------
 if "stage" not in st.session_state:
@@ -98,6 +126,7 @@ with st.sidebar:
 
 # ---------- stage: planning (chat) ----------
 if st.session_state.stage == "planning":
+    render_progress("planning")
     for msg in st.session_state.messages:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
@@ -136,6 +165,7 @@ if st.session_state.stage == "planning":
 # ---------- stage: plan review ----------
 elif st.session_state.stage == "plan_review":
     plan = st.session_state.current_plan
+    render_progress("plan_review")
     st.subheader("Your meal plan")
     st.info(plan["rationale"])
 
@@ -169,6 +199,7 @@ elif st.session_state.stage == "plan_review":
 # ---------- stage: shopping list ----------
 elif st.session_state.stage == "shopping_list":
     result = st.session_state.shopping_list_result
+    render_progress("shopping_list")
     st.subheader("Shopping list")
     st.caption(f"Built from: {', '.join(result['recipes_used'])}")
 
@@ -211,6 +242,7 @@ elif st.session_state.stage == "shopping_list":
 # ---------- stage: confirm / mock order ----------
 elif st.session_state.stage == "confirmed":
     result = st.session_state.shopping_list_result
+    render_progress("confirmed")
     st.subheader("Review your order")
     st.caption("Last chance to check everything before placing the order.")
 
