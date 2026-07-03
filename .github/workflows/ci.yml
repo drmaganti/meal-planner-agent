@@ -24,13 +24,19 @@ jobs:
           pip install pytest ruff
 
       - name: Lint
-        run: ruff check agent app.py
+        run: ruff check agent data tests app.py app_budget_cart.py
 
       - name: Regenerate catalog and diff against committed version
         run: |
           python data/generate_catalog.py
           git diff --exit-code data/catalog.csv
 
+      # This assumes data/recipes.csv currently matches the hand-authored
+      # generator (data/generate_recipes.py). If you've refreshed recipes.csv
+      # from the live TheMealDB fetch (data/fetch_recipes_from_mealdb.py)
+      # instead, this check will correctly fail — remove/replace it, since
+      # a live-fetched file has no deterministic generator to diff against
+      # in CI (see README: MealDB fetching is a manual step, not run here).
       - name: Regenerate recipes and diff against committed version
         run: |
           python data/generate_recipes.py
@@ -38,6 +44,9 @@ jobs:
 
       - name: Verify all recipe ingredients match the catalog
         run: python -m agent.recipes
+
+      - name: Verify MealDB fetch pipeline logic (mocked, no live network)
+        run: pytest tests/test_fetch_recipes_from_mealdb.py tests/test_measure_parser.py -v
 
       - name: Run tests
         run: pytest tests/ -v

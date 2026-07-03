@@ -5,5 +5,6 @@ __pycache__/
 .venv/
 venv/
 data/pantry.json
+data/mealdb_cache/
 .pytest_cache/
 .ruff_cache/

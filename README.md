@@ -92,8 +92,29 @@ personal app to check out on your behalf.
 ## Data
 
 - `data/catalog.csv` — synthetic product catalog (see `generate_catalog.py`), mirrors Instacart's real Market Basket dataset schema
-- `data/recipes.csv` — synthetic recipe database (see `generate_recipes.py`), 18 recipes across 6 cuisines with dietary tags and ingredients matched to the catalog
+- `data/recipes.csv` — recipe database, 18 recipes across 6 cuisines with dietary tags and ingredients matched to the catalog. Currently hand-authored (`generate_recipes.py`); see below for pulling real recipes instead.
 - `data/pantry.json` — your personal pantry (gitignored, created on first use)
+
+### Real recipes from TheMealDB
+
+`data/fetch_recipes_from_mealdb.py` pulls real recipes from [TheMealDB](https://www.themealdb.com/api.php) — free, no signup, no rate limit documented — and writes them into the exact same `recipes.csv` schema the hand-authored version uses, so nothing downstream changes. To refresh:
+
+```bash
+pip install requests
+python data/fetch_recipes_from_mealdb.py
+```
+
+This is **not** run by the app or by CI — it depends on a live third-party API, so it's a manual/periodic data-refresh step, not a runtime dependency. Raw responses are cached to `data/mealdb_cache/` (gitignored) so re-runs don't re-hit the API for meals already fetched.
+
+A few things worth knowing about this pipeline, since they shape what comes out:
+
+- **Cuisine mapping is approximate.** TheMealDB's "area" field is more granular than our 6 cuisine tags (e.g. no single "Asian" or "Mediterranean" area) — `CUISINE_TO_AREAS` in the script maps our tags to the closest real areas (Chinese/Japanese/Thai/Vietnamese → asian; Greek/Moroccan → mediterranean).
+- **Dietary tags are inferred, not sourced.** TheMealDB has no gluten-free/dairy-free field — `infer_dietary_tags` flags a recipe based on keyword absence in its ingredient list (no meat words → vegetarian, etc.). This is the same class of heuristic as the exclusion-keyword matching used elsewhere in this project, not a certified allergen check.
+- **Measure parsing is heuristic.** TheMealDB stores quantities as freeform text ("1 tbsp", "400g tin", "to taste") — `agent/measure_parser.py` parses these into `(quantity, unit)`, with real fixes along the way for cases like "400g tin" (one container, not 400 of them) and single-letter units matching as substrings inside other words ("g" inside "large"). Anything it can't confidently parse defaults to "1 each" rather than guessing wrong or crashing.
+- **`servings_base` and `prep_minutes` are placeholders** (4 and 30) — TheMealDB doesn't provide either.
+- **Real recipe ingredient vocabulary is much richer than our 77-item catalog**, so pulling real recipes will surface more `unmatched` ingredients in shopping lists than the hand-authored set did. Nothing is silently dropped — unmatched items are listed unpriced, same as before — but expect the "unmatched" list to grow. Expanding the catalog to cover them is a natural next step, not done here.
+- **Attribution**: TheMealDB requires attribution for use of their data. If this goes anywhere public, credit them (e.g. "Recipe data from TheMealDB").
+
 
 ## Running locally
 
@@ -124,15 +145,19 @@ reasoning as before: it's evaluated qualitatively, not asserted on.
 agent/
   catalog.py               # product catalog loader
   recipes.py                # recipe loader + search_recipes (used as a real tool)
-  pantry.py                  # local JSON pantry persistence
-  shopping_list.py            # deterministic aggregation/pricing/pantry-diff
-  meal_planner.py             # live agent: real multi-turn tool-use loop
-  demo_meal_planner.py        # zero-cost rule-based equivalent
-  core.py / demo_agent.py     # earlier budget-cart PoC (still present, still works)
+  mealdb_client.py           # thin client for TheMealDB's free API
+  measure_parser.py          # heuristic parser for freeform measure strings
+  pantry.py                   # local JSON pantry persistence
+  shopping_list.py             # deterministic aggregation/pricing/pantry-diff
+  meal_planner.py               # live agent: real multi-turn tool-use loop
+  demo_meal_planner.py          # zero-cost rule-based equivalent
+  core.py / demo_agent.py       # earlier budget-cart PoC (still present, still works)
 data/
   generate_catalog.py, catalog.csv
-  generate_recipes.py, recipes.csv
-  pantry.json                # gitignored, created on first use
+  generate_recipes.py, recipes.csv        # hand-authored recipe generator (currently committed)
+  fetch_recipes_from_mealdb.py            # real-recipe fetcher (manual, not run by CI/app)
+  mealdb_cache/                            # gitignored, raw API response cache
+  pantry.json                              # gitignored, created on first use
 tests/
 app.py                      # primary app: meal planner + shopping list
 app_budget_cart.py           # earlier budget-cart PoC app
@@ -144,7 +169,9 @@ app_budget_cart.py           # earlier budget-cart PoC app
 - **Instacart checkout is mocked.** Real API access is pending approval; see above.
 - **Package-yield heuristic is approximate.** Converting "3 cloves garlic" into "buy 1 package" uses a flat lookup table (`PACKAGE_YIELD` in `shopping_list.py`), not real per-product package-size metadata. Documented explicitly as a simplification.
 - **Demo-mode recipe rotation is a simple heuristic**, not true variety-optimization — it can occasionally repeat cuisines back-to-back.
-- **Synthetic catalog and recipes.** Prices and the product set are illustrative, not live inventory from Farm Boy or Loblaw specifically.
+- **Dietary tags on MealDB-fetched recipes are inferred by keyword, not certified** — see the Data section above.
+- **Measure parsing is heuristic**, not real unit conversion — see `agent/measure_parser.py`.
+- **Synthetic catalog, real recipes.** The product catalog is illustrative (not live inventory from Farm Boy or Loblaw specifically); real recipes pulled from TheMealDB will surface ingredients the catalog doesn't cover yet.
 - **No accounts or multi-user support.** Pantry is a single local file — correct scope for personal use, would need a real datastore for a multi-user product.
 
 ## Case study notes (PULSE)
