@@ -85,7 +85,7 @@ if user_input:
         st.session_state.budget = detected_budget
 
     history_for_agent = [
-        {"role": m["role"], "content": m["content"] if not m.get("cart") else m["content"]}
+        {"role": m["role"], "content": m["content"]}
         for m in st.session_state.messages
     ]
 
