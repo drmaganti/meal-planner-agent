@@ -27,7 +27,7 @@ def test_validate_cart_over_budget_flagged():
     items = [{"product_id": p.product_id, "quantity": 1} for p in priciest]
     budget = 1.00  # deliberately too low
 
-    is_valid, total, priced_items, errors = validate_cart(items, budget, products)
+    is_valid, _, _, errors = validate_cart(items, budget, products)
 
     assert not is_valid
     assert any("exceeds" in e for e in errors)
@@ -37,7 +37,7 @@ def test_validate_cart_drops_unknown_product_id():
     products = load_catalog()
     items = [{"product_id": 999999, "quantity": 1}]
 
-    is_valid, total, priced_items, errors = validate_cart(items, None, products)
+    _, _, priced_items, errors = validate_cart(items, None, products)
 
     assert priced_items == []
     assert any("Unknown product_id" in e for e in errors)
