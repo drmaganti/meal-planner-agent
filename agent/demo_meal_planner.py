@@ -120,9 +120,9 @@ def run_demo_meal_planner_turn(conversation_history: list[dict]):
         })
         used_recently.append(recipe.recipe_id)
 
+    cuisine_phrase = "your preferred cuisines" if cuisines else "a mix of cuisines"
     rationale_parts = [
-        f"Here's a {days}-day plan for {people} people, drawing from "
-        f"{'your preferred cuisines' if cuisines else 'a mix of cuisines'} for variety."
+        f"Here's a {days}-day plan for {people} people, drawing from {cuisine_phrase} for variety."
     ]
     if dietary_tags:
         rationale_parts.append(f"Kept everything {', '.join(dietary_tags)}.")
