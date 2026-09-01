@@ -23,10 +23,14 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from agent.catalog import load_catalog  # noqa: E402
-from agent.mealdb_client import extract_ingredients, filter_by_area, lookup_meal  # noqa: E402
-from agent.measure_parser import parse_measure  # noqa: E402
-from agent.recipes import match_ingredient_to_product  # noqa: E402
+from agent.catalog import load_catalog
+from agent.mealdb_client import (
+    extract_ingredients,
+    filter_by_area,
+    lookup_meal,
+)
+from agent.measure_parser import parse_measure
+from agent.recipes import match_ingredient_to_product
 
 CACHE_DIR = os.path.join(os.path.dirname(__file__), "mealdb_cache")
 OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "recipes.csv")
